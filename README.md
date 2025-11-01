@@ -21,8 +21,8 @@
 6. [Ekran Görüntüleri](#-ekran-görüntüleri)  
 7. [Proje Erişimi](#-proje-erişimi)  
 8. [Kurulum ve Çalıştırma](#-kurulum-ve-çalıştırma)  
-9. [Code Quality & Best Practices](#-code-quality--best-practices)  
-10. [Öğrenilen Kavramlar](#-öğrenilen--uygulanan-kavramlar)  
+9. [Kod Kalitesi ve En İyi Uygulamalar](#-kod-kalitesi-ve-en-iyi-uygulamalar)  
+10. [Uygulanan Teknik Kavramlar](#-uygulanan-teknik-kavramlar)  
 
 ---
 
@@ -164,28 +164,28 @@ npm start
 
 ### Test Kullanıcısı
 ```
-Email: test@example.com
-Password: test123
+Email: yunus@test.com
+Password: yunus
 ```
 
 ---
 
-## 📐 Code Quality & Best Practices
+## 📐 Kod Kalitesi ve En İyi Uygulamalar
 
-- Type Safety: TypeScript strict, Zod type inference  
-- Error Handling: Axios interceptors, toast notifications  
-- DRY & Single Responsibility: Hooks ve component’ler tek iş yapar  
-- Responsive & Accessible: Mobile-first design, ARIA labels, keyboard navigation  
+- **Type Safety:** TypeScript strict mode, Zod type inference  
+- **Hata Yönetimi:** Axios interceptor'lar, toast bildirimleri  
+- **DRY & Single Responsibility:** Hook'lar ve component'ler tek sorumluluk prensibiyle tasarlandı  
+- **Responsive & Erişilebilir:** Mobile-first tasarım, ARIA label'lar, klavye navigasyonu
 
 ---
 
-## 🎓 Öğrenilen & Uygulanan Kavramlar
+## 🎓 Uygulanan Teknik Kavramlar
 
-- Feature-based architecture, API layer separation  
-- Server vs Client state management  
-- Debouncing, memoization, client-side pagination  
-- Type-safe forms ve validation  
-- Testable, maintainable, production-ready frontend  
+- **Mimari:** Feature-based architecture, API katman ayrımı  
+- **State Yönetimi:** Server ve Client state ayrımı (React Query + Zustand)  
+- **Performans:** Debouncing, memoization, client-side pagination  
+- **Form Yönetimi:** Type-safe formlar ve validation (React Hook Form + Zod)  
+- **Kod Kalitesi:** Test edilebilir, sürdürülebilir, production-ready kod yapısı  
 
 ---
 
