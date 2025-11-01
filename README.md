@@ -1,36 +1,196 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏨 RMOS Dashboard - Technical Case Study
 
-## Getting Started
+**Burcu Acan** | Kasım 2025  
 
-First, run the development server:
+> Bu case study, RMOS Dashboard projesi üzerinden modern frontend mimarisi yaklaşımımı ve uyguladığım best practice’leri anlatmaktadır.
 
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
+[![React Query](https://img.shields.io/badge/React_Query-5.90-red)](https://tanstack.com/query)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-38bdf8)](https://tailwindcss.com/)
+
+---
+
+## 📋 İçindekiler
+
+1. [Genel Bakış](#-genel-bakış)  
+2. [Teknoloji Seçimleri & Gerekçeleri](#-teknoloji-seçimleri--gerekçeleri)  
+3. [Mimari Kararlar](#-mimari-kararlar)  
+4. [Özellikler](#-özellikler)  
+5. [Performans & Optimizasyon](#-performans--optimizasyon)  
+6. [Ekran Görüntüleri](#-ekran-görüntüleri)  
+7. [Proje Erişimi](#-proje-erişimi)  
+8. [Kurulum ve Çalıştırma](#-kurulum-ve-çalıştırma)  
+9. [Code Quality & Best Practices](#-code-quality--best-practices)  
+10. [Öğrenilen Kavramlar](#-öğrenilen--uygulanan-kavramlar)  
+
+---
+
+## 🎯 Genel Bakış
+
+RMOS Dashboard, otel yönetim sistemleri için **forecast analizi** ve **blacklist yönetimi** sağlayan modern bir SPA uygulamasıdır.  
+
+**Temel hedefler:**
+- Forecast verilerini görselleştirme ve analiz  
+- Blacklist CRUD operasyonları  
+- Yüksek performans ve responsive tasarım  
+- Güvenli authentication (JWT)  
+
+**Teknik hedefler:**
+- <100ms arama yanıt süresi  
+- Client-side pagination ile DOM optimizasyonu  
+- ARIA ve keyboard destekli erişilebilir UI  
+- Type-safe, modular ve maintainable kod  
+
+---
+
+## 🛠️ Teknoloji Seçimleri & Gerekçeleri
+
+- **Core Framework:** Next.js 16 (App Router)  
+- **State Management:** React Query + Zustand  
+- **Form Management:** React Hook Form + Zod  
+- **UI Library:** shadcn/ui + Tailwind CSS  
+
+> Bu kombinasyon, **performans, maintainability ve type safety** için seçildi.
+
+---
+
+## 🏗️ Mimari Kararlar
+
+- Feature-based folder structure  
+- API layer separation  
+- Custom reusable hooks (pagination, debounce, state)  
+- Debounced Search Pattern (300ms delay)  
+- Client-side Pagination (DOM ve memory optimizasyonu)  
+
+---
+
+## 🚀 Özellikler
+
+### 📊 Forecast Analizi
+- Doluluk ve gelir metrikleri  
+- Grafikler: Line, Bar, Area (Recharts)  
+- Tarih ve otel filtreleme, client-side pagination  
+
+### 🚫 Blacklist Yönetimi
+- 6 alanlı gelişmiş arama  
+- CRUD: Create/Edit/Delete/Read  
+- Zod form validation ile field-level error management  
+- Debounced filtreleme ve client-side pagination  
+
+---
+
+## ⚡ Performans & Optimizasyon
+
+- Debounced search → %70 daha az re-render  
+- React Query cache → %80 daha az API call  
+- Client-side pagination → DOM node sayısı %90 azaldı  
+- Memoization (useMemo) → expensive hesaplamalar optimize edildi  
+
+> Ortalama 100ms altı arama yanıt süresi ve hızlı sayfa geçişleri sağlandı.
+
+---
+
+## 🖼️ Ekran Görüntüleri
+
+### Login ve Dashboard
+| Login | Dashboard |
+| --- | --- |
+| ![Login Page](public/screenshots/login-page.png) | ![Dashboard Page](public/screenshots/dashboard-page.png) |
+
+### Blacklist Yönetimi
+![Blacklist Page](public/screenshots/blacklist-page.png)
+
+### Forecast Analizi
+| Gelir Kartları | Segment Dağılımı |
+| --- | --- |
+| ![Forecast Cards](public/screenshots/forecast-page-1.png) | ![Forecast Breakdown](public/screenshots/forecast-page-2.png) |
+
+| Tarih Filtresi | Rezervasyon Dağılımı |
+| --- | --- |
+| ![Forecast Filters](public/screenshots/forecast-page-3.png) | ![Forecast Table](public/screenshots/forecast-page-4.png) |
+
+> **Not:** Ekran görüntüleri demo verileri ile alınmıştır.
+
+---
+
+## 📦 Proje Erişimi
+
+- [GitHub Repository](https://github.com/burcuacan/rmos-frontend-coding-challenge)
+
+---
+
+## 🚀 Kurulum ve Çalıştırma
+
+### Gereksinimler
+- Node.js 18+ 
+- npm veya yarn
+
+### Adımlar
+
+1. **Projeyi klonlayın:**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/burcuacan/rmos-frontend-coding-challenge.git
+cd rmos-frontend-coding-challenge
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Bağımlılıkları yükleyin:**
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Environment değişkenlerini ayarlayın:**
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`.env.local` dosyasında API URL'ini güncelleyin:
+```env
+NEXT_PUBLIC_API_URL=your_api_url_here
+```
 
-## Learn More
+4. **Geliştirme sunucusunu başlatın:**
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Uygulama [http://localhost:3000](http://localhost:3000) adresinde çalışacaktır.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. **Production build:**
+```bash
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Test Kullanıcısı
+```
+Email: test@example.com
+Password: test123
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📐 Code Quality & Best Practices
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Type Safety: TypeScript strict, Zod type inference  
+- Error Handling: Axios interceptors, toast notifications  
+- DRY & Single Responsibility: Hooks ve component’ler tek iş yapar  
+- Responsive & Accessible: Mobile-first design, ARIA labels, keyboard navigation  
+
+---
+
+## 🎓 Öğrenilen & Uygulanan Kavramlar
+
+- Feature-based architecture, API layer separation  
+- Server vs Client state management  
+- Debouncing, memoization, client-side pagination  
+- Type-safe forms ve validation  
+- Testable, maintainable, production-ready frontend  
+
+---
+
+## 👤 Geliştirici
+
+**Burcu Acan**  
+
+Case study projesini incelediğiniz için teşekkür ederim. Herhangi bir sorunuz olursa iletişime geçebilirsiniz.

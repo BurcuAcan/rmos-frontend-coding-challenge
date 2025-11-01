@@ -32,9 +32,21 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# documentation files (optional)
+*.pdf
+*.postman_collection.json
 
 # typescript
 *.tsbuildinfo
